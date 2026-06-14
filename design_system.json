@@ -1,0 +1,125 @@
+{
+  "projectId": "11299716833060288813",
+  "designSystemId": "assets-0296a25aa6c744f781b6a5cead0b038a-1779454904358",
+  "displayName": "Veloce Auto Spa",
+  "theme": {
+    "colorMode": "LIGHT",
+    "font": "GEIST",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#0a1128",
+    "headlineFont": "GEIST",
+    "bodyFont": "GEIST",
+    "labelFont": "GEIST",
+    "namedColors": {
+      "accent-600": "#059669",
+      "background": "#fcf8fb",
+      "error": "#ba1a1a",
+      "error-500": "#EF4444",
+      "error_container": "#ffdad6",
+      "inverse_on_surface": "#f3f0f2",
+      "inverse_primary": "#bfc5e4",
+      "inverse_surface": "#303032",
+      "on_background": "#1b1b1d",
+      "on_error": "#ffffff",
+      "on_error_container": "#93000a",
+      "on_primary": "#ffffff",
+      "on_primary_container": "#7c839f",
+      "on_primary_fixed": "#141a32",
+      "on_primary_fixed_variant": "#3f465f",
+      "on_secondary": "#ffffff",
+      "on_secondary_container": "#57657a",
+      "on_secondary_fixed": "#0d1c2e",
+      "on_secondary_fixed_variant": "#3a485b",
+      "on_surface": "#1b1b1d",
+      "on_surface_variant": "#46464d",
+      "on_tertiary": "#ffffff",
+      "on_tertiary_container": "#009668",
+      "on_tertiary_fixed": "#002113",
+      "on_tertiary_fixed_variant": "#005236",
+      "outline": "#76767e",
+      "outline_variant": "#c6c6ce",
+      "primary": "#000000",
+      "primary-100": "#E6EAF5",
+      "primary-600": "#1C2D5A",
+      "primary_container": "#141a32",
+      "primary_fixed": "#dce1ff",
+      "primary_fixed_dim": "#bfc5e4",
+      "secondary": "#515f74",
+      "secondary-200": "#E2E8F0",
+      "secondary-50": "#F8FAFC",
+      "secondary_container": "#d5e3fc",
+      "secondary_fixed": "#d5e3fc",
+      "secondary_fixed_dim": "#b9c7df",
+      "surface": "#fcf8fb",
+      "surface_bright": "#fcf8fb",
+      "surface_container": "#f0edef",
+      "surface_container_high": "#eae7ea",
+      "surface_container_highest": "#e5e2e4",
+      "surface_container_low": "#f6f3f5",
+      "surface_container_lowest": "#ffffff",
+      "surface_dim": "#dcd9db",
+      "surface_tint": "#575d78",
+      "surface_variant": "#e5e2e4",
+      "tertiary": "#000000",
+      "tertiary_container": "#002113",
+      "tertiary_fixed": "#6ffbbe",
+      "tertiary_fixed_dim": "#4edea3"
+    },
+    "spacing": {
+      "base": "8px",
+      "gutter": "16px",
+      "lg": "24px",
+      "margin": "24px",
+      "md": "16px",
+      "sm": "8px",
+      "xl": "32px",
+      "xs": "4px"
+    },
+    "typography": {
+      "body-lg": {
+        "fontFamily": "Geist",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "1.5"
+      },
+      "body-md": {
+        "fontFamily": "Geist",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "1.5"
+      },
+      "data-tabular": {
+        "fontFamily": "Geist",
+        "fontSize": "16px",
+        "fontWeight": "400"
+      },
+      "headline-lg": {
+        "fontFamily": "Geist",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "lineHeight": "1.2",
+        "letterSpacing": "-0.02em"
+      },
+      "headline-md": {
+        "fontFamily": "Geist",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "1.3",
+        "letterSpacing": "-0.02em"
+      },
+      "headline-sm": {
+        "fontFamily": "Geist",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "1.4",
+        "letterSpacing": "-0.01em"
+      },
+      "label-md": {
+        "fontFamily": "Geist",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "1.2"
+      }
+    }
+  }
+}

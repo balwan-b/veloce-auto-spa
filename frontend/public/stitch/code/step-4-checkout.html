@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Veloce Auto Spa - Checkout</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#1b1b1d",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#d5e3fc",
+                        "surface-variant": "#e5e2e4",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#d5e3fc",
+                        "outline": "#76767e",
+                        "surface": "#fcf8fb",
+                        "on-tertiary": "#ffffff",
+                        "primary-600": "#1C2D5A",
+                        "on-primary-container": "#7c839f",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "accent-600": "#059669",
+                        "inverse-surface": "#303032",
+                        "surface-container-high": "#eae7ea",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "primary-fixed": "#dce1ff",
+                        "primary": "#000000",
+                        "surface-container-highest": "#e5e2e4",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "primary-container": "#141a32",
+                        "on-primary-fixed-variant": "#3f465f",
+                        "on-primary-fixed": "#141a32",
+                        "surface-container-low": "#f6f3f5",
+                        "on-error": "#ffffff",
+                        "background": "#fcf8fb",
+                        "tertiary-container": "#002113",
+                        "on-tertiary-container": "#009668",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "inverse-on-surface": "#f3f0f2",
+                        "error-500": "#EF4444",
+                        "secondary-50": "#F8FAFC",
+                        "secondary": "#515f74",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-tint": "#575d78",
+                        "primary-fixed-dim": "#bfc5e4",
+                        "primary-100": "#E6EAF5",
+                        "surface-bright": "#fcf8fb",
+                        "on-tertiary-fixed": "#002113",
+                        "on-background": "#1b1b1d",
+                        "surface-dim": "#dcd9db",
+                        "on-secondary-container": "#57657a",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0edef",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-200": "#E2E8F0",
+                        "outline-variant": "#c6c6ce",
+                        "on-surface-variant": "#46464d",
+                        "inverse-primary": "#bfc5e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "margin": "24px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "label-md": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"],
+                        "data-tabular": ["Geist", "sans-serif"],
+                        "headline-sm": ["Geist", "sans-serif"],
+                        "body-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-tabular": ["16px", { "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for sticky element if it overflows */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #E2E8F0;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-secondary-50 font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col">
+<!-- Minimal Header for Transactional Flow -->
+<header class="w-full flex justify-center py-margin px-gutter">
+<div class="max-w-5xl w-full flex items-center justify-between">
+<button class="flex items-center gap-sm text-secondary hover:text-primary-600 transition-colors group">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="font-label-md text-label-md">Back to Details</span>
+</button>
+<div class="font-headline-md text-headline-md text-primary-600 font-bold tracking-tight">
+                Veloce Auto Spa
+            </div>
+<div class="w-24 text-right">
+<!-- Spacer for centering -->
+<span class="material-symbols-outlined text-secondary-200">lock</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-start justify-center px-gutter pb-xl w-full">
+<!-- Centered Layout Container -->
+<div class="max-w-5xl w-full flex flex-col md:flex-row bg-surface-container-lowest border border-secondary-200 rounded-xl shadow-sm overflow-hidden" style="box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+<!-- Left Column: Form Details -->
+<div class="flex-1 p-margin md:p-xl flex flex-col gap-xl">
+<!-- Step Indicator -->
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-sm text-accent-600 font-label-md text-label-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="uppercase tracking-widest text-xs">Step 4 of 4</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary-600">Checkout</h1>
+<p class="font-body-md text-body-md text-secondary">Please review your details and complete payment to secure your booking.</p>
+</div>
+<hr class="border-secondary-200 w-full"/>
+<!-- Form Area -->
+<form class="flex flex-col gap-xl" onsubmit="event.preventDefault();">
+<!-- Section: Contact Details -->
+<div class="flex flex-col gap-margin">
+<h2 class="font-headline-sm text-headline-sm text-primary-600 flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">person</span>
+                            Contact Information
+                        </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-margin">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="fullName">Full Name</label>
+<input class="bg-surface-container-lowest border border-secondary-200 rounded-DEFAULT px-md py-sm font-body-md text-body-md text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-shadow" id="fullName" required="" type="text" value="Alex Mercer"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="phone">Phone Number</label>
+<input class="bg-surface-container-lowest border border-secondary-200 rounded-DEFAULT px-md py-sm font-body-md text-body-md text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-shadow" id="phone" required="" type="tel" value="(555) 123-4567"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="address">Service Address</label>
+<input class="bg-surface-container-lowest border border-secondary-200 rounded-DEFAULT px-md py-sm font-body-md text-body-md text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-shadow" id="address" required="" type="text" value="123 Luxury Lane, Suite 400, Beverly Hills, CA 90210"/>
+</div>
+</div>
+<!-- Section: Payment Details -->
+<div class="flex flex-col gap-margin">
+<h2 class="font-headline-sm text-headline-sm text-primary-600 flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">credit_card</span>
+                            Payment Method
+                        </h2>
+<div class="bg-surface-container-lowest border border-secondary-200 rounded-lg p-margin flex flex-col gap-margin relative overflow-hidden">
+<!-- Subtle decorative gradient for premium feel -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-100 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+<div class="flex flex-col gap-xs relative z-10">
+<label class="font-label-md text-label-md text-on-surface-variant" for="cardNumber">Card Number</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-secondary-200 rounded-DEFAULT pl-md pr-xl py-sm font-data-tabular text-data-tabular text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-shadow" id="cardNumber" placeholder="0000 0000 0000 0000" required="" type="text"/>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-secondary-200 pointer-events-none">lock</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-margin relative z-10">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="expiry">Expiry Date</label>
+<input class="bg-surface-container-lowest border border-secondary-200 rounded-DEFAULT px-md py-sm font-data-tabular text-data-tabular text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-shadow" id="expiry" placeholder="MM/YY" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant flex items-center gap-xs" for="cvv">
+                                        CVV
+                                        <span class="material-symbols-outlined text-[16px] text-secondary cursor-help" title="3 digits on back of card">info</span>
+</label>
+<input class="bg-surface-container-lowest border border-secondary-200 rounded-DEFAULT px-md py-sm font-data-tabular text-data-tabular text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-shadow" id="cvv" maxlength="4" placeholder="123" required="" type="password"/>
+</div>
+</div>
+</div>
+</div>
+</form>
+</div>
+<!-- Right Column: Order Summary (Sticky) -->
+<div class="w-full md:w-[380px] bg-surface-container-low border-t md:border-t-0 md:border-l border-secondary-200 p-margin md:p-xl flex flex-col gap-xl relative">
+<div class="sticky top-xl flex flex-col gap-xl custom-scrollbar max-h-[calc(100vh-4rem)] overflow-y-auto">
+<h3 class="font-headline-sm text-headline-sm text-primary-600">Order Summary</h3>
+<!-- Line Items -->
+<div class="flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md text-on-surface">The Works Package</span>
+<span class="font-body-md text-body-md text-secondary">Premium Interior &amp; Exterior</span>
+</div>
+<span class="font-data-tabular text-data-tabular text-primary-600">$199.00</span>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md text-on-surface">Vehicle Type</span>
+<span class="font-body-md text-body-md text-secondary">Mid-Size Sedan</span>
+</div>
+</div>
+<div class="flex justify-between items-start mt-sm p-sm bg-surface-container-lowest rounded-DEFAULT border border-secondary-200">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-accent-600">calendar_month</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Thursday, Oct 12</span>
+<span class="font-body-md text-body-md text-secondary">11:00 AM - 1:00 PM</span>
+</div>
+</div>
+</div>
+</div>
+<hr class="border-secondary-200 border-dashed"/>
+<!-- Totals -->
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center font-body-md text-body-md text-secondary">
+<span>Subtotal</span>
+<span class="font-data-tabular text-data-tabular">$199.00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-secondary">
+<span>Taxes &amp; Fees (8.5%)</span>
+<span class="font-data-tabular text-data-tabular">$16.92</span>
+</div>
+</div>
+<hr class="border-secondary-200"/>
+<!-- Grand Total -->
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-secondary">Total Due Today</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary-600 font-bold font-data-tabular">$215.92</span>
+</div>
+<!-- CTA -->
+<div class="flex flex-col gap-md mt-sm">
+<button class="w-full bg-accent-600 hover:bg-tertiary-fixed-dim text-white font-label-md text-label-md py-md rounded-lg flex items-center justify-center gap-sm transition-all shadow-sm hover:-translate-y-[2px] hover:shadow-md duration-200 group" type="button">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">lock</span>
+                            Confirm &amp; Pay
+                        </button>
+<p class="font-body-md text-body-md text-secondary text-center text-sm flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">shield</span>
+                            Payments are secure and encrypted.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

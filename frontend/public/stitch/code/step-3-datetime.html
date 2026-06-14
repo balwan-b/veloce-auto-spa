@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Veloce Auto Spa - Booking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "outline": "#76767e",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary-600": "#1C2D5A",
+                        "secondary-50": "#F8FAFC",
+                        "inverse-surface": "#303032",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-high": "#eae7ea",
+                        "background": "#fcf8fb",
+                        "surface-dim": "#dcd9db",
+                        "on-tertiary-container": "#009668",
+                        "secondary": "#515f74",
+                        "tertiary": "#000000",
+                        "primary-100": "#E6EAF5",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#bfc5e4",
+                        "primary-fixed": "#dce1ff",
+                        "on-surface-variant": "#46464d",
+                        "on-secondary-container": "#57657a",
+                        "primary": "#000000",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-background": "#1b1b1d",
+                        "on-surface": "#1b1b1d",
+                        "tertiary-container": "#002113",
+                        "surface-container-highest": "#e5e2e4",
+                        "outline-variant": "#c6c6ce",
+                        "surface-container-low": "#f6f3f5",
+                        "surface-variant": "#e5e2e4",
+                        "surface-tint": "#575d78",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "error-500": "#EF4444",
+                        "on-secondary": "#ffffff",
+                        "accent-600": "#059669",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "secondary-200": "#E2E8F0",
+                        "on-primary-fixed-variant": "#3f465f",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f0edef",
+                        "surface": "#fcf8fb",
+                        "on-primary-container": "#7c839f",
+                        "inverse-on-surface": "#f3f0f2",
+                        "primary-container": "#141a32",
+                        "inverse-primary": "#bfc5e4",
+                        "secondary-fixed": "#d5e3fc",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-bright": "#fcf8fb",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#d5e3fc",
+                        "on-primary-fixed": "#141a32"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "margin": "24px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "data-tabular": ["Geist"],
+                        "headline-sm": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "label-md": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-tabular": ["16px", { "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="bg-secondary-50 text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- Shared Component: TopAppBar -->
+<header class="bg-surface w-full sticky top-0 border-b border-secondary-200 z-50">
+<div class="flex justify-between items-center w-full px-margin h-16 max-w-7xl mx-auto">
+<div class="text-headline-md font-headline-md font-extrabold text-primary">
+                Veloce Auto Spa
+            </div>
+<div class="flex items-center gap-md">
+<button class="text-primary hover:text-accent-600 transition-colors duration-200 flex items-center justify-center p-xs rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="text-primary hover:text-accent-600 transition-colors duration-200 flex items-center justify-center p-xs rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area: Centered Booking Flow -->
+<main class="flex-grow flex flex-col items-center py-xl px-margin w-full">
+<div class="w-full max-w-4xl">
+<!-- Step Indicator -->
+<nav aria-label="Progress" class="flex items-center justify-center mb-xl">
+<ol class="flex items-center gap-sm md:gap-md" role="list">
+<li class="flex items-center">
+<span class="text-label-md font-label-md text-secondary">1. Service</span>
+<span class="material-symbols-outlined text-secondary-200 mx-sm text-[16px]">chevron_right</span>
+</li>
+<li class="flex items-center">
+<span class="text-label-md font-label-md text-secondary">2. Vehicle</span>
+<span class="material-symbols-outlined text-secondary-200 mx-sm text-[16px]">chevron_right</span>
+</li>
+<li class="flex items-center">
+<span aria-current="step" class="text-label-md font-label-md text-accent-600 border-b-2 border-accent-600 pb-1">3. Time</span>
+<span class="material-symbols-outlined text-secondary-200 mx-sm text-[16px]">chevron_right</span>
+</li>
+<li class="flex items-center">
+<span class="text-label-md font-label-md text-secondary">4. Checkout</span>
+</li>
+</ol>
+</nav>
+<!-- Card Container -->
+<article class="bg-surface-container-lowest border border-secondary-200 rounded-xl shadow-[0_4px_6px_-1px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="p-lg md:p-xl border-b border-secondary-200">
+<h1 class="text-headline-lg font-headline-lg text-primary tracking-tight">Select Date &amp; Time</h1>
+<p class="text-body-md font-body-md text-secondary mt-xs">Choose an available slot for your premium detailing service.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-secondary-200">
+<!-- Left: Calendar -->
+<div class="p-lg md:p-xl">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="text-headline-sm font-headline-sm text-primary">October 2023</h2>
+<div class="flex gap-sm">
+<button class="p-sm rounded-full border border-secondary-200 text-secondary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-sm rounded-full border border-secondary-200 text-primary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-sm text-center mb-sm">
+<div class="text-label-md font-label-md text-secondary">S</div>
+<div class="text-label-md font-label-md text-secondary">M</div>
+<div class="text-label-md font-label-md text-secondary">T</div>
+<div class="text-label-md font-label-md text-secondary">W</div>
+<div class="text-label-md font-label-md text-secondary">T</div>
+<div class="text-label-md font-label-md text-secondary">F</div>
+<div class="text-label-md font-label-md text-secondary">S</div>
+</div>
+<div class="grid grid-cols-7 gap-sm">
+<!-- Empty slots for previous month -->
+<div class="h-10"></div>
+<div class="h-10"></div>
+<div class="h-10"></div>
+<!-- Days -->
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-secondary-fixed-dim cursor-not-allowed">1</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">2</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">3</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">4</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">5</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">6</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">7</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">8</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">9</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">10</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">11</button>
+<!-- Selected Day -->
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md bg-accent-600 text-on-primary shadow-md hover:-translate-y-[2px] transition-transform">12</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">13</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">14</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">15</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">16</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">17</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">18</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">19</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">20</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">21</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">22</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">23</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">24</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">25</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">26</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">27</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">28</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">29</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">30</button>
+<button class="h-10 w-full rounded-full flex items-center justify-center text-body-md font-body-md text-primary hover:bg-surface-container-low transition-colors">31</button>
+</div>
+</div>
+<!-- Right: Available Times -->
+<div class="p-lg md:p-xl bg-surface">
+<h2 class="text-headline-sm font-headline-sm text-primary mb-lg">Thursday, Oct 12</h2>
+<div class="mb-md">
+<h3 class="text-label-md font-label-md text-secondary mb-sm uppercase tracking-wider">Morning</h3>
+<div class="grid grid-cols-2 gap-sm">
+<button class="h-11 rounded-full border border-secondary-200 bg-surface-container-lowest text-primary text-body-md font-body-md hover:border-primary-600 hover:-translate-y-[2px] transition-all flex items-center justify-center">
+                                    8:00 AM
+                                </button>
+<button class="h-11 rounded-full border border-secondary-200 bg-surface-container-lowest text-primary text-body-md font-body-md hover:border-primary-600 hover:-translate-y-[2px] transition-all flex items-center justify-center">
+                                    9:30 AM
+                                </button>
+<!-- Selected Time -->
+<button class="h-11 rounded-full border-transparent bg-accent-600 text-on-primary text-body-md font-body-md shadow-md hover:-translate-y-[2px] transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                    11:00 AM
+                                </button>
+</div>
+</div>
+<div>
+<h3 class="text-label-md font-label-md text-secondary mb-sm mt-lg uppercase tracking-wider">Afternoon</h3>
+<div class="grid grid-cols-2 gap-sm">
+<button class="h-11 rounded-full border border-secondary-200 bg-surface-container-lowest text-primary text-body-md font-body-md hover:border-primary-600 hover:-translate-y-[2px] transition-all flex items-center justify-center">
+                                    1:00 PM
+                                </button>
+<button class="h-11 rounded-full border border-secondary-200 bg-surface-container-lowest text-primary text-body-md font-body-md hover:border-primary-600 hover:-translate-y-[2px] transition-all flex items-center justify-center">
+                                    2:30 PM
+                                </button>
+<button class="h-11 rounded-full border border-secondary-200 bg-surface-container-lowest text-primary text-body-md font-body-md hover:border-primary-600 hover:-translate-y-[2px] transition-all flex items-center justify-center">
+                                    4:00 PM
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / CTA -->
+<div class="p-lg border-t border-secondary-200 bg-surface-container-low flex justify-end">
+<button class="bg-accent-600 hover:bg-[#047857] text-on-primary text-label-md font-label-md px-xl py-md rounded-lg shadow-md transition-colors duration-200 flex items-center gap-sm">
+                        Next: Vehicle Details
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</article>
+</div>
+</main>
+</body></html>

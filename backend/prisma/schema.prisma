@@ -1,0 +1,133 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum VehicleType {
+  COUPE
+  SEDAN
+  SUV
+  TRUCK
+}
+
+model User {
+  id        String    @id @default(cuid())
+  clerkId   String    @unique
+  email     String    @unique
+  firstName String?
+  lastName  String?
+  phone     String?
+  role      Role      @default(CUSTOMER)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  bookings  Booking[]
+
+  @@index([clerkId])
+}
+
+model Service {
+  id              String      @id @default(cuid())
+  name            String
+  slug            String      @unique
+  description     String
+  basePrice       Int         // Price in cents
+  durationMinutes Int
+  features        String[]    // Array of feature descriptions
+  isPopular       Boolean     @default(false)
+  isActive        Boolean     @default(true)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  bookings        Booking[]
+}
+
+model AddOn {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  description String?
+  price       Int           // Price in cents
+  duration    Int           // Extra minutes
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  bookings    BookingAddOn[]
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId          String
+  service         Service       @relation(fields: [serviceId], references: [id])
+  serviceId       String
+  vehicleType     VehicleType
+  status          BookingStatus @default(PENDING)
+  scheduledDate   DateTime
+  timeSlot        String        // e.g., "10:00 AM"
+  address         String
+  lat             Float?
+  lng             Float?
+  basePrice       Int           // Snapshot at booking time (cents)
+  vehicleMultiplier Float       @default(1.0) // Snapshot
+  addOnsTotal     Int           @default(0)
+  taxAmount       Int           @default(0)
+  totalPrice      Int           // Grand total (cents)
+  notes           String?
+  stripePaymentIntentId String? @unique
+  stripeSessionId       String? @unique
+  paidAt          DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  addOns          BookingAddOn[]
+
+  @@index([userId])
+  @@index([scheduledDate])
+  @@index([status])
+  @@index([stripeSessionId])
+}
+
+model BookingAddOn {
+  id        String  @id @default(cuid())
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingId String
+  addOn     AddOn   @relation(fields: [addOnId], references: [id])
+  addOnId   String
+  price     Int     // Snapshot at booking time (cents)
+
+  @@unique([bookingId, addOnId])
+  @@index([bookingId])
+}
+
+model AvailabilityRule {
+  id          String   @id @default(cuid())
+  dayOfWeek   Int      // 0=Sunday, 6=Saturday
+  startTime   String   // "08:00"
+  endTime     String   // "18:00"
+  isBlocked   Boolean  @default(false)
+  blockedDate DateTime? // For specific date blocks
+  reason      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([dayOfWeek])
+  @@index([blockedDate])
+}
