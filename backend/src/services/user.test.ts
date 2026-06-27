@@ -21,4 +21,10 @@ describe("resolveRoleFromEmail", () => {
     expect(resolveRoleFromEmail("admin@example.com")).toBe("ADMIN");
     expect(resolveRoleFromEmail("customer@example.com")).toBe("CUSTOMER");
   });
+
+  it("matches admin emails case-insensitively", () => {
+    process.env.CLERK_ADMIN_EMAILS = "Owner@Example.com";
+
+    expect(resolveRoleFromEmail("owner@example.com")).toBe("ADMIN");
+  });
 });

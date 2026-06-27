@@ -112,9 +112,20 @@ app.use("*", (_req, res) => {
 
 app.use(errorHandler);
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
   console.log(`Frontend allowed: ${FRONTEND_URL}`);
+});
+
+server.on("error", (error: NodeJS.ErrnoException) => {
+  if (error.code === "EADDRINUSE") {
+    console.error(
+      `Port ${PORT} is already in use. Stop the other process or run backend with a different PORT, for example: PORT=3002 pnpm dev:backend`
+    );
+    process.exit(1);
+  }
+
+  throw error;
 });
 
 process.on("SIGINT", async () => {

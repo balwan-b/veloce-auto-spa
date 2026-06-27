@@ -170,7 +170,7 @@ export default function AdminPage() {
               value: analytics ? String(analytics.pendingBookings) : "0",
               detail: analytics
                 ? `${analytics.nextHourBookings} jobs start within the next hour`
-                : "No live data yet",
+                : "Awaiting the latest booking activity",
             },
           ].map((card, index) => (
             <motion.div
@@ -194,7 +194,7 @@ export default function AdminPage() {
             <div>
               <h2 className="text-xl font-black">Recent bookings</h2>
               <p className="text-sm text-secondary-900">
-                This is now reading live data from the Express API instead of the mock array.
+                Booking activity, customer details, and status changes are synced from the API.
               </p>
             </div>
           </div>

@@ -10,7 +10,6 @@ import {
   parseMeridiemTime,
   slotOverlapsBooking,
 } from "./availability";
-import { stripe } from "./stripe";
 
 const ACTIVE_BOOKING_STATUSES: BookingStatus[] = [
   "PENDING",
@@ -189,138 +188,68 @@ export async function createBookingWithCheckout(
     phone: string;
   }
 ) {
-  const bookingResult = await prisma.$transaction(
-    async (tx) => {
-      const [service, addOns, user] = await Promise.all([
-        tx.service.findUnique({
-          where: { id: body.serviceId },
-        }),
-        body.addOnIds.length
-          ? tx.addOn.findMany({
-              where: {
-                id: { in: body.addOnIds },
-                isActive: true,
-              },
-            })
-          : Promise.resolve([]),
-        syncCurrentUser(tx, clerkUserId, {
-          email: body.email,
-          name: body.name,
-          phone: body.phone,
-        }),
-      ]);
-
-      if (!service || !service.isActive) {
-        throw new AppError("SERVICE_NOT_FOUND", 404, "Service not found");
-      }
-
-      const uniqueAddOnIds = new Set(body.addOnIds);
-      if (addOns.length !== uniqueAddOnIds.size) {
-        throw new AppError("ADD_ON_NOT_FOUND", 400, "One or more add-ons are invalid");
-      }
-
-      await assertBookingSlotAvailable(tx, body, service, addOns);
-
-      const multiplier = VEHICLE_MULTIPLIERS[body.vehicleType].multiplier;
-      const basePrice = Math.round(service.basePrice * multiplier);
-      const addOnsTotal = addOns.reduce((sum, addOn) => sum + addOn.price, 0);
-      const subtotal = basePrice + addOnsTotal;
-      const taxAmount = Math.round(subtotal * 0.08);
-      const totalPrice = subtotal + taxAmount;
-
-      const booking = await tx.booking.create({
-        data: {
-          userId: user.id,
-          serviceId: service.id,
-          vehicleType: body.vehicleType,
-          scheduledDate: new Date(body.scheduledDate),
-          timeSlot: body.timeSlot,
-          address: body.address,
-          lat: body.lat,
-          lng: body.lng,
-          notes: body.notes,
-          basePrice,
-          vehicleMultiplier: multiplier,
-          addOnsTotal,
-          taxAmount,
-          totalPrice,
-          addOns: {
-            create: addOns.map((addOn) => ({
-              addOnId: addOn.id,
-              price: addOn.price,
-            })),
-          },
-        },
-        include: {
-          service: true,
-          addOns: {
-            include: { addOn: true },
-          },
-        },
-      });
-
-      return {
-        booking,
-        user,
-        service,
-        addOns,
-        basePrice,
-        taxAmount,
-      };
-    },
-    { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
-  );
-
-  const session = await stripe.checkout.sessions.create({
-    mode: "payment",
-    customer_email: bookingResult.user.email,
-    line_items: [
-      {
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: bookingResult.service.name,
-            description: `${body.vehicleType} mobile detail`,
-          },
-          unit_amount: bookingResult.basePrice,
-        },
-        quantity: 1,
-      },
-      ...bookingResult.addOns.map((addOn) => ({
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: addOn.name,
-            description: addOn.description ?? undefined,
-          },
-          unit_amount: addOn.price,
-        },
-        quantity: 1,
-      })),
-      {
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: "Tax",
-            description: "Estimated sales tax",
-          },
-          unit_amount: bookingResult.taxAmount,
-        },
-        quantity: 1,
-      },
-    ],
-    success_url: `${process.env.FRONTEND_URL}/booking/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${process.env.FRONTEND_URL}/booking/cancelled?booking_id=${bookingResult.booking.id}`,
-    metadata: {
-      bookingId: bookingResult.booking.id,
-      clerkUserId,
-    },
+  const user = await syncCurrentUser(prisma, clerkUserId, {
+    email: body.email,
+    name: body.name,
+    phone: body.phone,
   });
 
-  const updated = await prisma.booking.update({
-    where: { id: bookingResult.booking.id },
+  const [service, addOns] = await Promise.all([
+    prisma.service.findUnique({
+      where: { id: body.serviceId },
+    }),
+    body.addOnIds.length
+      ? prisma.addOn.findMany({
+          where: {
+            id: { in: body.addOnIds },
+            isActive: true,
+          },
+        })
+      : Promise.resolve([]),
+  ]);
+
+  if (!service || !service.isActive) {
+    throw new AppError("SERVICE_NOT_FOUND", 404, "Service not found");
+  }
+
+  const uniqueAddOnIds = new Set(body.addOnIds);
+  if (addOns.length !== uniqueAddOnIds.size) {
+    throw new AppError("ADD_ON_NOT_FOUND", 400, "One or more add-ons are invalid");
+  }
+
+  await assertBookingSlotAvailable(prisma, body, service, addOns);
+
+  const multiplier = VEHICLE_MULTIPLIERS[body.vehicleType].multiplier;
+  const basePrice = Math.round(service.basePrice * multiplier);
+  const addOnsTotal = addOns.reduce((sum, addOn) => sum + addOn.price, 0);
+  const subtotal = basePrice + addOnsTotal;
+  const taxAmount = Math.round(subtotal * 0.08);
+  const totalPrice = subtotal + taxAmount;
+
+  const booking = await prisma.booking.create({
     data: {
-      stripeSessionId: session.id,
+      userId: user.id,
+      serviceId: service.id,
+      vehicleType: body.vehicleType,
+      scheduledDate: new Date(body.scheduledDate),
+      timeSlot: body.timeSlot,
+      address: body.address,
+      lat: body.lat,
+      lng: body.lng,
+      notes: body.notes,
+      basePrice,
+      vehicleMultiplier: multiplier,
+      addOnsTotal,
+      taxAmount,
+      totalPrice,
+      status: "CONFIRMED",
+      paidAt: new Date(),
+      addOns: {
+        create: addOns.map((addOn) => ({
+          addOnId: addOn.id,
+          price: addOn.price,
+        })),
+      },
     },
     include: {
       service: true,
@@ -329,10 +258,9 @@ export async function createBookingWithCheckout(
       },
     },
   });
-
   return {
-    booking: serializeBooking(updated),
-    checkoutUrl: session.url,
+    booking: serializeBooking(booking),
+    checkoutUrl: `/booking/success?booking_id=${booking.id}`,
   };
 }
 

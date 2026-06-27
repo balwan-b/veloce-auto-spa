@@ -1,10 +1,11 @@
 {
-  "name": "veloce-auto-spa-backend",
+  "name": "backend",
   "version": "0.0.1",
   "description": "Veloce Auto Spa API Server",
   "main": "dist/index.js",
   "type": "module",
   "scripts": {
+    "predev": "pnpm run db:generate",
     "dev": "node --watch --import tsx src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",

@@ -26,6 +26,9 @@ cp .env.example .env
 # Edit .env with your actual credentials
 ```
 
+For frontend setup, copy `frontend/.env.local.example` to `frontend/.env.local` and
+fill in the Clerk publishable key plus API URL.
+
 ### Database Setup
 
 ```bash
@@ -94,6 +97,7 @@ pnpm start
 ```env
 DATABASE_URL              # PostgreSQL connection string (Neon)
 CLERK_SECRET_KEY         # Clerk authentication key
+CLERK_ADMIN_EMAILS       # Comma-separated admin emails for immediate access
 STRIPE_SECRET_KEY        # Stripe API key (test or live)
 STRIPE_WEBHOOK_SECRET    # Stripe webhook signing secret
 FRONTEND_URL             # Frontend URL for CORS and redirects
@@ -196,9 +200,9 @@ All endpoints return consistent JSON responses:
 - Verify `STRIPE_WEBHOOK_SECRET` matches Stripe dashboard
 - Check webhook endpoint URL in Stripe settings
 
-## Next Steps
+## Future Extensions
 
-- Phase 2: Refactor booking wizard into components
-- Phase 3: Convert admin dashboard to live data
-- Phase 4: Add email confirmations (Resend)
-- Phase 5: Deploy to production (Railway/Render)
+- Add transactional email for booking confirmations, reminders, and refund notifications
+- Introduce a shared rate-limit store such as Redis for horizontally scaled deployments
+- Expand the dispatch model with technician assignment and route planning
+- Add end-to-end tests for checkout, webhook confirmation, and admin workflows

@@ -12,7 +12,7 @@ export default function BookingCancelledPage() {
         </h1>
         <p className="mt-3 text-secondary-900">
           No real charge was made. You can jump back into the booking wizard and
-          retry Stripe Checkout whenever you are ready.
+          try the demo booking flow again whenever you are ready.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link

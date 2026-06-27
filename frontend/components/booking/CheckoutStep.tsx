@@ -78,7 +78,7 @@ export function CheckoutStep({
         onClick={onSubmit}
         className="rounded-xl bg-accent-500 px-5 py-3 font-bold transition hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {submitting ? "Redirecting to Stripe..." : "Pay with Stripe"}
+        {submitting ? "Saving booking..." : "Confirm booking"}
       </button>
     </div>
   )

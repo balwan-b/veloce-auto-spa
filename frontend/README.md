@@ -8,6 +8,7 @@ Next.js application for the Veloce Auto Spa product experience.
 - Authenticated booking wizard
 - Customer appointment dashboard
 - Admin operations dashboard
+- Polished service catalog and project-story pages
 
 ## Commands
 

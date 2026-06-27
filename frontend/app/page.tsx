@@ -125,7 +125,7 @@ export default function Home() {
                 Payments
               </p>
               <p className="mt-2 text-sm text-primary-100">
-                Stripe-backed checkout with webhook confirmation and status sync.
+                Demo checkout flow with immediate booking confirmation and status sync.
               </p>
             </div>
             <div>
@@ -165,7 +165,7 @@ export default function Home() {
                 On-demand booking
               </h3>
               <p className="text-xxs text-primary-100 opacity-70 leading-relaxed">
-                Customers can configure a detail package, choose a date, and complete checkout in one guided flow.
+                Customers can configure a detail package, choose a date, and confirm the booking in one guided flow.
               </p>
             </div>
 
@@ -177,7 +177,7 @@ export default function Home() {
                 Verified availability
               </h3>
               <p className="text-xxs text-primary-100 opacity-70 leading-relaxed">
-                Time slots are priced dynamically and revalidated server-side before payment to reduce scheduling conflicts.
+                Time slots are priced dynamically and revalidated server-side before confirmation to reduce scheduling conflicts.
               </p>
             </div>
 

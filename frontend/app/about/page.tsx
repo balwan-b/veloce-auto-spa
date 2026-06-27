@@ -10,9 +10,9 @@ export default function AboutPage() {
         </h1>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {[
-            "We designed Veloce as a luxury-first service that brings studio-level detailing to the driveway.",
-            "The platform now supports authenticated customer booking, a Stripe test-mode checkout flow, and a live admin console.",
-            "Google Maps and transactional email are intentionally deferred, keeping the first self-hosted release lean.",
+            "Veloce is framed as a luxury-first service business, pairing premium detailing packages with a clean, trust-building customer journey.",
+            "The product combines authenticated booking, payment confirmation, and role-gated operations into one focused full-stack workflow.",
+            "The current release prioritizes dependable scheduling, transparent pricing, and clear operator visibility before expanding into broader integrations.",
           ].map((copy) => (
             <div
               key={copy}

@@ -116,18 +116,18 @@ pnpm build
 ## Repository Notes
 
 - This project is intentionally structured as a small monorepo to keep contracts shared and drift visible.
-- Stripe is expected to run in test mode for demos.
-- Some roadmap items were intentionally deferred to keep the first production candidate focused.
+- Stripe runs in test mode for local evaluation and reviewer walkthroughs.
+- Local environment files are intentionally untracked; use the example env files when sharing or onboarding.
 
 ## Tradeoffs
 
 - Availability currently uses slot-based scheduling rather than a full dispatch/calendar engine.
 - Booking confirmation depends on Stripe webhook completion instead of instant optimistic confirmation.
-- Admin reporting is lightweight and optimized for demo clarity over deep analytics.
+- Admin reporting is intentionally focused on booking operations rather than long-range business intelligence.
 
 ## With More Time
 
-- Finish the schedule blocking calendar and customer management surfaces.
+- Expand the schedule calendar views and customer management tooling.
 - Add authenticated integration tests around webhooks, booking ownership, and admin actions.
 - Expand the customer dashboard with invoice download, rescheduling, and refund-aware UX.
 - Replace the local in-memory rate limiter with a shared production store such as Redis.

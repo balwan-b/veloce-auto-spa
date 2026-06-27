@@ -42,6 +42,18 @@ function splitName(name?: string) {
   };
 }
 
+function normalizeProfile(fallback: SyncUserFallback) {
+  const normalizedEmail = fallback.email ? normalizeEmail(fallback.email) : null;
+  const fallbackName = splitName(fallback.name);
+
+  return {
+    email: normalizedEmail,
+    firstName: fallbackName.firstName,
+    lastName: fallbackName.lastName,
+    phone: fallback.phone ?? null,
+  };
+}
+
 export function serializeUser(user: {
   id: string;
   email: string;
@@ -67,7 +79,59 @@ export async function syncCurrentUser(
   clerkUserId: string,
   fallback: SyncUserFallback = {}
 ) {
-  let clerkUser;
+  const existingByClerkId = await db.user.findUnique({
+    where: { clerkId: clerkUserId },
+  });
+
+  if (existingByClerkId) {
+    const normalizedFallback = normalizeProfile(fallback);
+    const nextEmail = normalizedFallback.email ?? existingByClerkId.email;
+    const nextFirstName = normalizedFallback.firstName ?? existingByClerkId.firstName;
+    const nextLastName = normalizedFallback.lastName ?? existingByClerkId.lastName;
+    const nextPhone = normalizedFallback.phone ?? existingByClerkId.phone;
+
+    if (
+      nextEmail === existingByClerkId.email &&
+      nextFirstName === existingByClerkId.firstName &&
+      nextLastName === existingByClerkId.lastName &&
+      nextPhone === existingByClerkId.phone
+    ) {
+      return existingByClerkId;
+    }
+
+    return db.user.update({
+      where: { id: existingByClerkId.id },
+      data: {
+        email: nextEmail,
+        firstName: nextFirstName,
+        lastName: nextLastName,
+        phone: nextPhone,
+      },
+    });
+  }
+
+  const normalizedFallback = normalizeProfile(fallback);
+  const existingByEmail =
+    normalizedFallback.email
+      ? await db.user.findUnique({
+          where: { email: normalizedFallback.email },
+        })
+      : null;
+
+  if (existingByEmail) {
+    return db.user.update({
+      where: { id: existingByEmail.id },
+      data: {
+        clerkId: clerkUserId,
+        email: normalizedFallback.email ?? existingByEmail.email,
+        firstName: normalizedFallback.firstName ?? existingByEmail.firstName,
+        lastName: normalizedFallback.lastName ?? existingByEmail.lastName,
+        phone: normalizedFallback.phone ?? existingByEmail.phone,
+      },
+    });
+  }
+
+  let clerkUser: Awaited<ReturnType<typeof clerkClient.users.getUser>>;
 
   try {
     clerkUser = await clerkClient.users.getUser(clerkUserId);
@@ -93,39 +157,6 @@ export async function syncCurrentUser(
   const firstName = clerkUser.firstName ?? fallbackName.firstName;
   const lastName = clerkUser.lastName ?? fallbackName.lastName;
   const phone = clerkUser.phoneNumbers[0]?.phoneNumber ?? fallback.phone ?? null;
-
-  const existingByClerkId = await db.user.findUnique({
-    where: { clerkId: clerkUserId },
-  });
-
-  if (existingByClerkId) {
-    return db.user.update({
-      where: { id: existingByClerkId.id },
-      data: {
-        email: normalizedEmail,
-        firstName,
-        lastName,
-        phone,
-      },
-    });
-  }
-
-  const existingByEmail = await db.user.findUnique({
-    where: { email: normalizedEmail },
-  });
-
-  if (existingByEmail) {
-    return db.user.update({
-      where: { id: existingByEmail.id },
-      data: {
-        clerkId: clerkUserId,
-        email: normalizedEmail,
-        firstName,
-        lastName,
-        phone,
-      },
-    });
-  }
 
   const role = resolveRoleFromEmail(normalizedEmail);
 

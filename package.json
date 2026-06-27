@@ -4,17 +4,18 @@
   "private": true,
   "description": "Premium on-demand mobile auto detailing platform",
   "scripts": {
+    "predev": "pnpm --filter @veloce/shared run build",
     "dev": "pnpm --parallel -r run dev",
     "dev:frontend": "pnpm --filter frontend run dev",
-    "dev:backend": "pnpm --filter ./backend run dev",
-    "build": "pnpm --filter @veloce/shared run build && pnpm --filter ./backend run build && pnpm --filter frontend run build",
-    "build:backend": "pnpm --filter ./backend run build",
+    "dev:backend": "pnpm --filter backend run dev",
+    "build": "pnpm --filter @veloce/shared run build && pnpm --filter backend run build && pnpm --filter frontend run build",
+    "build:backend": "pnpm --filter backend run build",
     "typecheck": "pnpm -r run typecheck",
-    "lint": "pnpm --filter ./backend run lint && pnpm --filter frontend run lint",
-    "db:generate": "pnpm --filter ./backend run db:generate",
-    "db:migrate": "pnpm --filter ./backend run db:migrate",
-    "db:seed": "pnpm --filter ./backend run db:seed",
-    "db:studio": "pnpm --filter ./backend run db:studio"
+    "lint": "pnpm --filter backend run lint && pnpm --filter frontend run lint",
+    "db:generate": "pnpm --filter backend run db:generate",
+    "db:migrate": "pnpm --filter backend run db:migrate",
+    "db:seed": "pnpm --filter backend run db:seed",
+    "db:studio": "pnpm --filter backend run db:studio"
   },
   "engines": {
     "node": ">=18.0.0"

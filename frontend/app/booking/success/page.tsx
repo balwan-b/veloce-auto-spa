@@ -11,23 +11,26 @@ import { useApi } from "@/lib/api"
 
 function SuccessContent() {
   const params = useSearchParams()
+  const bookingId = params.get("booking_id")
   const sessionId = params.get("session_id")
   const { apiCall } = useApi()
   const [booking, setBooking] = useState<BookingDTO | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!sessionId) return
+    if (!bookingId && !sessionId) return
 
     void (async () => {
       try {
-        const data = await apiCall<BookingDTO>("GET", `/bookings/session/${sessionId}`)
+        const data = bookingId
+          ? await apiCall<BookingDTO>("GET", `/bookings/${bookingId}`)
+          : await apiCall<BookingDTO>("GET", `/bookings/session/${sessionId}`)
         setBooking(data)
       } catch (err) {
         setError(err instanceof Error ? err.message : "Could not load booking")
       }
     })()
-  }, [apiCall, sessionId])
+  }, [apiCall, bookingId, sessionId])
 
   const isConfirmed = booking?.status === BookingStatus.CONFIRMED
 
@@ -38,15 +41,15 @@ function SuccessContent() {
       className="w-full max-w-xl rounded-[2rem] border border-secondary-200 bg-white p-8 shadow-lg"
     >
       <p className="text-xs font-bold uppercase tracking-[0.28em] text-accent-600">
-        {isConfirmed ? "Booking confirmed" : "Payment received"}
+        {isConfirmed ? "Booking confirmed" : "Booking saved"}
       </p>
       <h1 className="mt-3 text-4xl font-black tracking-tight text-primary-900">
         {isConfirmed ? "Your detail is confirmed" : "We are finalizing your booking"}
       </h1>
       <p className="mt-3 text-secondary-900">
         {isConfirmed
-          ? "Your payment has been recorded and the appointment is confirmed."
-          : "Your payment went through. We are waiting for the payment webhook to finish syncing before marking the appointment confirmed."}
+          ? "Your booking has been saved and confirmed for this demo flow."
+          : "Your booking has been saved. We are waiting for the booking record to finish syncing."}
       </p>
 
       {error ? (

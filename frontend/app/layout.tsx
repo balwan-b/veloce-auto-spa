@@ -12,7 +12,7 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
 export const metadata: Metadata = {
   title: "Veloce Auto Spa",
   description:
-    "Premium mobile detailing with Clerk-authenticated booking, Stripe checkout, and a live admin dashboard.",
+    "Premium mobile detailing with Clerk-authenticated booking, demo checkout, and a live admin dashboard.",
   metadataBase: new URL(appUrl),
   openGraph: {
     title: "Veloce Auto Spa",

@@ -170,7 +170,7 @@ export function BookingWizard() {
       const response = await apiCall<CreateBookingResponse>("POST", "/bookings", payload)
 
       if (!response.checkoutUrl) {
-        throw new Error("Stripe checkout URL was not returned")
+        throw new Error("Booking confirmation URL was not returned")
       }
 
       window.localStorage.removeItem(BOOKING_STORAGE_KEY)
@@ -204,7 +204,7 @@ export function BookingWizard() {
         <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur">
           <h1 className="text-3xl font-black tracking-tight">Sign in to continue</h1>
           <p className="mt-3 text-sm text-primary-100">
-            Clerk is wired in, so bookings now require an authenticated customer
+            Secure booking and appointment tracking require an authenticated customer
             session.
           </p>
           <button
